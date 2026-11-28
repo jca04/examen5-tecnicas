@@ -1,60 +1,53 @@
-/* Oculta las expresiones {{ }} mientras AngularJS termina de cargar */
 [ng-cloak] {
-    display: none !important;
+  display: none !important;
 }
 
 body {
-    background-color: #f4f6f9;
+  background-color: #f4f6f9;
 }
 
-/* Lista de ciudades con scroll propio */
 .lista-ciudades {
-    max-height: 75vh;
-    overflow-y: auto;
+  max-height: 75vh;
+  overflow-y: auto;
 }
 
-/* Filas de tabla que se pueden seleccionar con clic */
 .fila-seleccionable {
-    cursor: pointer;
+  cursor: pointer;
 }
 
-/* Recuadro gris de los formularios de ruta y parada */
 .formulario-edicion {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
-    border-radius: 0.5rem;
-    padding: 0.75rem;
-    margin-bottom: 1rem;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-/* Mensajes de éxito / error en la esquina superior derecha */
 .mensaje-flotante {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    z-index: 2000;
-    max-width: 420px;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2000;
+  max-width: 420px;
 }
 
-/* Contenedor del mapa: Leaflet necesita una altura definida */
 #mapa {
-    height: 420px;
-    border-bottom-left-radius: var(--bs-card-inner-border-radius);
-    border-bottom-right-radius: var(--bs-card-inner-border-radius);
+  height: 420px;
+  border-bottom-left-radius: var(--bs-card-inner-border-radius);
+  border-bottom-right-radius: var(--bs-card-inner-border-radius);
 }
 
-/* Marcadores numerados de las paradas en el mapa */
 .marcador-parada {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background-color: #198754;
-    color: #fff;
-    font-weight: bold;
-    font-size: 0.85rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #198754;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }

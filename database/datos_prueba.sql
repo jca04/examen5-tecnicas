@@ -1,23 +1,6 @@
--- =====================================================================
--- DATOS DE PRUEBA - API Rutas Turísticas
--- =====================================================================
--- IMPORTANTE: ejecutar DESPUÉS de haber arrancado la API al menos una vez,
--- porque Hibernate (spring.jpa.hibernate.ddl-auto=update) es quien crea
--- las tablas y las secuencias (pais_id_seq, ciudad_id_seq, etc.).
---
--- Base de datos: rutas  (ver application.properties)
---
--- Se puede ejecutar varias veces: "ON CONFLICT DO NOTHING" evita duplicados
--- gracias a las restricciones UNIQUE de las entidades.
--- Los id se generan con nextval(...) para que la secuencia de Hibernate
--- quede sincronizada y la API pueda seguir insertando sin errores.
--- =====================================================================
-
 BEGIN;
 
--- ---------------------------------------------------------------------
--- PAISES
--- ---------------------------------------------------------------------
+
 INSERT INTO pais (id, nombre, codigoalfa2) VALUES
     (nextval('pais_id_seq'), 'Colombia',       'CO'),
     (nextval('pais_id_seq'), 'Francia',        'FR'),
@@ -30,9 +13,7 @@ INSERT INTO pais (id, nombre, codigoalfa2) VALUES
     (nextval('pais_id_seq'), 'Egipto',         'EG')
 ON CONFLICT DO NOTHING;
 
--- ---------------------------------------------------------------------
--- TIPOS DE RUTA
--- ---------------------------------------------------------------------
+
 INSERT INTO tipo (id, nombre) VALUES
     (nextval('tipo_id_seq'), 'Peatonal'),
     (nextval('tipo_id_seq'), 'Bus turístico'),
@@ -41,11 +22,7 @@ INSERT INTO tipo (id, nombre) VALUES
     (nextval('tipo_id_seq'), 'Teleférico')
 ON CONFLICT DO NOTHING;
 
--- ---------------------------------------------------------------------
--- CIUDADES
--- La columna que apunta al país puede llamarse "id_pais" o "idpais"
--- según la estrategia de nombres de Spring Boot, así que se detecta.
--- ---------------------------------------------------------------------
+
 DO $$
 DECLARE
     columna_pais TEXT;
@@ -86,10 +63,6 @@ BEGIN
     $sql$, columna_pais);
 END $$;
 
--- ---------------------------------------------------------------------
--- RUTAS  (Madrid, Cancún y El Cairo quedan sin rutas a propósito,
---         para probar cómo se ve una ciudad vacía)
--- ---------------------------------------------------------------------
 INSERT INTO ruta (id, nombre, idciudad, idtipo, descripcion)
 SELECT nextval('ruta_id_seq'), v.nombre, c.id, t.id, v.descripcion
 FROM (VALUES
@@ -113,9 +86,6 @@ JOIN ciudad c ON c.nombre = v.ciudad
 JOIN tipo t   ON t.nombre = v.tipo
 ON CONFLICT DO NOTHING;
 
--- ---------------------------------------------------------------------
--- PARADAS  (tiempo en minutos)
--- ---------------------------------------------------------------------
 INSERT INTO parada (id, orden, nombre, idruta, latitud, longitud, tiempo, descripcion)
 SELECT nextval('parada_id_seq'), v.orden, v.nombre, r.id, v.latitud, v.longitud, v.tiempo, v.descripcion
 FROM (VALUES
@@ -186,7 +156,7 @@ ON CONFLICT DO NOTHING;
 
 COMMIT;
 
--- Verificación rápida
+
 SELECT 'pais' AS tabla, COUNT(*) FROM pais
 UNION ALL SELECT 'tipo', COUNT(*) FROM tipo
 UNION ALL SELECT 'ciudad', COUNT(*) FROM ciudad
