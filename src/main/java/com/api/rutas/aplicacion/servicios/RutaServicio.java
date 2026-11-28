@@ -5,12 +5,14 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.api.rutas.dominio.dto.RutaRequestDto;
 import com.api.rutas.dominio.entidades.Ciudad;
 import com.api.rutas.dominio.entidades.Ruta;
 import com.api.rutas.dominio.entidades.Tipo;
 import com.api.rutas.infraestructura.ICiudadRepositorio;
+import com.api.rutas.infraestructura.IParadaRepositorio;
 import com.api.rutas.infraestructura.IRutaRepositorio;
 import com.api.rutas.infraestructura.ITipoRepositorio;
 
@@ -25,6 +27,9 @@ public class RutaServicio {
 
     @Autowired
     private ITipoRepositorio tipoRepositorio;
+
+    @Autowired
+    private IParadaRepositorio paradaRepositorio;
 
     public List<Ruta> listar() {
         return repositorio.findAll(Sort.by(Sort.Direction.ASC, "nombre"));
@@ -78,8 +83,11 @@ public class RutaServicio {
         return repositorio.save(rutaExistente);
     }
 
+    @Transactional
     public boolean eliminar(int id) {
         try {
+            // Primero se eliminan las paradas de la ruta para no violar la llave foránea
+            paradaRepositorio.deleteByRutaId(id);
             repositorio.deleteById(id);
             return true;
         } catch (Exception ex) {

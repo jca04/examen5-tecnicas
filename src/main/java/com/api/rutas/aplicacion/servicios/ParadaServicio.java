@@ -42,6 +42,7 @@ public class ParadaServicio {
         nuevaParada.setLatitud(paradaDto.getLatitud());
         nuevaParada.setLongitud(paradaDto.getLongitud());
         nuevaParada.setOrden(paradaDto.getOrden());
+        nuevaParada.setTiempo(paradaDto.getTiempo());
         nuevaParada.setRuta(ruta);
         nuevaParada.setDescripcion(paradaDto.getDescripcion());
         return repositorio.save(nuevaParada);
@@ -65,6 +66,7 @@ public class ParadaServicio {
         paradaExistente.setLatitud(paradaDto.getLatitud());
         paradaExistente.setLongitud(paradaDto.getLongitud());
         paradaExistente.setOrden(paradaDto.getOrden());
+        paradaExistente.setTiempo(paradaDto.getTiempo());
         paradaExistente.setDescripcion(paradaDto.getDescripcion());
 
         return repositorio.save(paradaExistente);

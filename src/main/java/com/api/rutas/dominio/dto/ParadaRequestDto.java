@@ -9,6 +9,7 @@ public class ParadaRequestDto {
     private Integer idRuta;
     private BigDecimal longitud;
     private BigDecimal latitud;
+    private Integer tiempo;
     private String descripcion;
 
     public int getOrden() {
@@ -31,6 +32,10 @@ public class ParadaRequestDto {
         return latitud;
     }
 
+    public Integer getTiempo() {
+        return tiempo;
+    }
+
     public String getDescripcion() {
         return descripcion;
     }
@@ -43,7 +48,7 @@ public class ParadaRequestDto {
         this.nombre = nombre;
     }
 
-    public void setIdRuta(int idRuta) {
+    public void setIdRuta(Integer idRuta) {
         this.idRuta = idRuta;
     }
 
@@ -53,6 +58,10 @@ public class ParadaRequestDto {
 
     public void setLatitud(BigDecimal latitud) {
         this.latitud = latitud;
+    }
+
+    public void setTiempo(Integer tiempo) {
+        this.tiempo = tiempo;
     }
 
     public void setDescripcion(String descripcion) {

@@ -27,11 +27,11 @@ public class RutaRequestDto {
         this.nombre = nombre;
     }
 
-    public void setIdciudad(int idciudad) {
+    public void setIdciudad(Integer idciudad) {
         this.idciudad = idciudad;
     }
 
-    public void setIdtipo(int idtipo) {
+    public void setIdtipo(Integer idtipo) {
         this.idtipo = idtipo;
     }
 

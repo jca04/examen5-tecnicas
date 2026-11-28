@@ -11,4 +11,6 @@ import com.api.rutas.dominio.entidades.Parada;
 public interface IParadaRepositorio extends JpaRepository<Parada, Integer> {
 
     List<Parada> findByRutaIdOrderByOrdenAsc(int idRuta);
+
+    void deleteByRutaId(int idRuta);
 }

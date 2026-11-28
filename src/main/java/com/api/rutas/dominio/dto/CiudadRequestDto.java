@@ -29,7 +29,7 @@ public class CiudadRequestDto {
         this.nombre = nombre;
     }
 
-    public void setIdPais(int idPais) {
+    public void setIdPais(Integer idPais) {
         this.idPais = idPais;
     }
 
